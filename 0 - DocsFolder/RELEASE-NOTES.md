@@ -131,7 +131,7 @@ Leave the flight and start it again after you install, so the sim loads the new 
 | 747-400 GST | 2.1.6 | 747-400 CRT | MENU, RSK 5 |
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
-| Praetor 600 | — | E550 MKP | MAINTENANCE, WEBSOCKETS |
+| Praetor 600 | 1.1.1 | E550 MKP | MAINTENANCE, WEBSOCKETS |
 
 Export starts on for every aircraft. A saved off stays off. That choice is stored per aircraft title.
 

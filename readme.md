@@ -21,7 +21,7 @@ The browser faces are HTML and CSS. Install, the WEBSOCKETS pages, and the relay
 | 747-400 GST | 2.1.6 | 747-400 CRT | MENU, RSK 5 |
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
-| Praetor 600 | — | E550 MKP | MAINTENANCE, WEBSOCKETS |
+| Praetor 600 | 1.1.1 | E550 MKP | MAINTENANCE, WEBSOCKETS |
 
 Every aircraft starts with export on when nothing has been saved for that title. A saved off stays off.
 
