@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E550 MKP</title>
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <link rel="stylesheet" href="cdu-e550.css?v=20261211-22" />
+</head>
+<body>
+  <div class="app">
+    <div class="unit" id="unit">
+      <div class="face">
+      <header class="eyebrow">
+        <span id="status" class="status disconnected">NO LINK</span>
+        <div class="plate">E550 MKP</div>
+        <div class="side" role="group" aria-label="MKP side">
+          <button type="button" id="side-capt" data-side="1" class="on">L</button>
+          <button type="button" id="side-fo" data-side="2">R</button>
+          <button type="button" id="side-both" data-side="both">BOTH</button>
+        </div>
+      </header>
+
+      <div class="scratch-row">
+        <div id="scratch" class="scratch" aria-label="Scratchpad"></div>
+        <span class="exec-lamp" aria-hidden="true"></span>
+      </div>
+
+      <div class="row fn">
+        <button type="button" class="key" data-key="CNCL">CNCL</button>
+        <button type="button" class="key" data-key="FMS">FMS</button>
+        <button type="button" class="key" data-key="ROUTE">ROUTE</button>
+        <button type="button" class="key" data-key="MSG">MSG</button>
+        <button type="button" class="key" data-key="DEP_ARR">DEP/<br>ARR</button>
+        <button type="button" class="key" data-key="DIRECT_TO" aria-label="Direct to">D&#8594;</button>
+        <button type="button" class="key" data-key="EXEC">EXEC</button>
+      </div>
+
+      <div class="alpha" aria-label="Typing keys">
+        <button type="button" class="key letter" data-key="A">A</button>
+        <button type="button" class="key letter" data-key="B">B</button>
+        <button type="button" class="key letter" data-key="C">C</button>
+        <button type="button" class="key letter" data-key="D">D</button>
+        <button type="button" class="key letter cardinal" data-key="E">E</button>
+        <button type="button" class="key letter" data-key="F">F</button>
+        <button type="button" class="key letter" data-key="G">G</button>
+        <button type="button" class="key num" data-key="1">1</button>
+        <button type="button" class="key num" data-key="2">2</button>
+        <button type="button" class="key num" data-key="3">3</button>
+        <button type="button" class="key side-mem" data-key="MEM" data-hold="mem">MEM</button>
+
+        <button type="button" class="key letter" data-key="H">H</button>
+        <button type="button" class="key letter" data-key="I">I</button>
+        <button type="button" class="key letter" data-key="J">J</button>
+        <button type="button" class="key letter" data-key="K">K</button>
+        <button type="button" class="key letter" data-key="L">L</button>
+        <button type="button" class="key letter" data-key="M">M</button>
+        <button type="button" class="key letter cardinal" data-key="N">N</button>
+        <button type="button" class="key num" data-key="4">4</button>
+        <button type="button" class="key num" data-key="5">5</button>
+        <button type="button" class="key num" data-key="6">6</button>
+        <button type="button" class="key side-clr" data-key="CLR_DEL" data-hold="clr">CLR/<br>DEL</button>
+
+        <button type="button" class="key letter" data-key="O">O</button>
+        <button type="button" class="key letter" data-key="P">P</button>
+        <button type="button" class="key letter" data-key="Q">Q</button>
+        <button type="button" class="key letter" data-key="R">R</button>
+        <button type="button" class="key letter cardinal" data-key="S">S</button>
+        <button type="button" class="key letter" data-key="T">T</button>
+        <button type="button" class="key letter" data-key="U">U</button>
+        <button type="button" class="key num" data-key="7">7</button>
+        <button type="button" class="key num" data-key="8">8</button>
+        <button type="button" class="key num" data-key="9">9</button>
+        <button type="button" class="key side-enter" data-key="ENTER"><span>E</span><span>N</span><span>T</span><span>E</span><span>R</span></button>
+
+        <button type="button" class="key letter" data-key="V">V</button>
+        <button type="button" class="key letter cardinal" data-key="W">W</button>
+        <button type="button" class="key letter" data-key="X">X</button>
+        <button type="button" class="key letter" data-key="Y">Y</button>
+        <button type="button" class="key letter" data-key="Z">Z</button>
+        <button type="button" class="key letter" data-key="SP">SP</button>
+        <button type="button" class="key letter" data-key="SLASH">/</button>
+        <button type="button" class="key num dot" data-key="PERIOD" aria-label="Period"><span class="mark"></span></button>
+        <button type="button" class="key num" data-key="0" aria-label="0">&#216;</button>
+        <button type="button" class="key num" data-key="PLUS_MINUS">+/&#8722;</button>
+      </div>
+
+      <div class="funcs">
+        <div class="func-left">
+          <button type="button" class="key sm" data-key="CHART">CHART</button>
+          <button type="button" class="key sm" data-key="CNS">CNS</button>
+          <button type="button" class="key sm" data-key="PREV">PREV</button>
+          <button type="button" class="key sm" data-key="SYS">SYS</button>
+          <button type="button" class="key sm" data-key="CKLST">CKLST</button>
+          <button type="button" class="key sm" data-key="NEXT">NEXT</button>
+        </div>
+        <div class="func-right">
+          <div class="cursor" aria-label="Cursor">
+            <button type="button" class="key sm left" data-key="LEFT" data-hold="arrow">&#8592;</button>
+            <button type="button" class="key sm up" data-key="UP" data-hold="arrow">&#8593;</button>
+            <button type="button" class="key sm right" data-key="RIGHT" data-hold="arrow">&#8594;</button>
+            <button type="button" class="key sm down" data-key="DOWN" data-hold="arrow">&#8595;</button>
+          </div>
+          <div class="navcom">
+            <button type="button" class="key sm" data-key="NAV">NAV</button>
+            <button type="button" class="key sm" data-key="COM">COM</button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <section class="du" aria-label="Display unit controller">
+        <div class="du-label">PAGE &#8596; DATA</div>
+        <div class="du-main">
+          <button type="button" class="du-key" data-key="MENU">MENU</button>
+          <div class="knob-pad">
+            <button type="button" class="rot" data-key="DATA_DEC">UPR<br>CCW</button>
+            <button type="button" class="knob" data-key="DATA_ENTER" aria-label="Push enter">PUSH<br>ENTER</button>
+            <button type="button" class="rot" data-key="DATA_INC">UPR<br>CW</button>
+            <button type="button" class="rot" data-key="PAGE_DEC">LWR<br>CCW</button>
+            <button type="button" class="rot" data-key="PAGE_INC">LWR<br>CW</button>
+          </div>
+          <button type="button" class="du-key" data-key="XPDR_IDENT">XPDR<br>IDENT</button>
+        </div>
+        <div class="du-squares">
+          <button type="button" class="sq" data-key="LEFT_DU_FOCUS">LH<br>DU</button>
+          <button type="button" class="sq" data-key="CENTER_DU_FOCUS">CTR<br>DU</button>
+          <button type="button" class="sq" data-key="RIGHT_DU_FOCUS">RH<br>DU</button>
+          <span></span>
+          <button type="button" class="sq" data-key="LOWER_DU_FOCUS">LWR<br>DU</button>
+          <button type="button" class="sq ptt" data-key="PUSH_TO_TALK">PTT</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>window.LIM_WS_PORT = __LIM_WS_PORT__;</script>
+  <script src="lim-route.js?v=20261211-e550"></script>
+  <script src="cdu-e550.js?v=20261211-6"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Web CDU for Microsoft Flight Simulator 2024. Modified from [dementedmonkey/cj4-mcdu](https://github.com/dementedmonkey/cj4-mcdu) 0.10.0. This fork stays under GPL-3. See `LICENSE`. The package name credits Demented Monkey and LiM together.
 
-Release 2.0.5. The sim package is `z-DementedMonkey-LiM-CDU-v2.0.5`. MSFS 2024 and MSFS 2020 each have their own zip. The browser hub is Node, started with `web-cdu/start-web-cdu.cmd`. There is no packaged exe. Ports live in `web-cdu/cdu-server.cfg`.
+Release 2.0.7. The sim package is `z-DementedMonkey-LiM-CDU-v2.0.7`. MSFS 2024 and MSFS 2020 each have their own zip. The browser hub is Node, started with `web-cdu/start-web-cdu.cmd`. There is no packaged exe. Ports live in `web-cdu/cdu-server.cfg`.
 
 The browser faces are HTML and CSS. Install, the WEBSOCKETS pages, and the relay are in `0 - DocsFolder/USER-MANUAL.md`. Build steps are in `0 - DocsFolder/BUILD-PIPELINE.md`.
 
@@ -38,6 +38,7 @@ These aircraft have no WEBSOCKETS page. The hub follows the sim aircraft title.
 | Aerosoft CRJ | CRJ. Face and keys |
 | iFly 737 | iFly 737 CDU, FANS 2/B 737 page. Screen only. Keys are not connected |
 | iniBuilds A300 | No bezel. 1.1.5 publishes no screen. Passthrough only |
+| Working Title Praetor 600 | E550 MKP. Export starts on. No in-sim WEBSOCKETS page |
 
 ## MSFS 2020
 
@@ -69,6 +70,8 @@ The sim and the browser connect in to `simPort`. SPAD listens on `relayPort`. Th
 CJ4, King Air, Hawker, and the 2024 P180 attach with the avionics plugin `html_ui/Plugins/DM_LiM_CDU.xml`. The sim keeps its own Working Title FMC. This package does not ship a CJ4 or WT21 FMC script. The 2020 P180 is covered by the 2020 zip, in the table above.
 
 Citation X, the 737, and the 747 use a short HTML override of the sim's CDU page. That page imports the sim's own avionics script, then a small LiM hook.
+
+The Praetor 600 uses the same kind of override for `MKP.html`. That page imports the sim's `MKP.js`, then `lim_e550_mkp.js`. Export starts on at `127.0.0.1:8088`. The protocol is `wt737/E550_MKP`. There is no in-sim WEBSOCKETS page. The charts package is separate and does not load this script.
 
 The UNS-1 is the exception that ships avionics code. `WTUns1.js` is a patched copy of the Working Title UNS-1 instrument, loaded by an HTML override, with `Uns1Plugin.xml` and `LimUns1Inject.js` beside it.
 

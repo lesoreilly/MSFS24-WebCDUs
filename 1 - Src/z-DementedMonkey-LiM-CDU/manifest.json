@@ -4,7 +4,7 @@
   "title": "z-DementedMonkey-LiM-CDU",
   "manufacturer": "",
   "creator": "DementedMonkey / LiM",
-  "package_version": "1.0.2",
+  "package_version": "2.0.7",
   "minimum_game_version": "1.5.27",
   "minimum_compatibility_version": "5.27.0.112",
   "export_type": "Community",
@@ -15,7 +15,8 @@
     "html_ui/Pages/VCockpit/Instruments/Airliners/WTB707/WTUns1v2/WTUns1.html",
     "html_ui/Pages/VCockpit/Instruments/airliners/wtb737_max_8/cdu/wtb38m_cdu.html",
     "html_ui/Pages/VCockpit/Instruments/VTX21/FMC/WT21_FMC.html",
-    "html_ui/Pages/VCockpit/Instruments/FFX21/FMC/WT21_FMC.html"
+    "html_ui/Pages/VCockpit/Instruments/FFX21/FMC/WT21_FMC.html",
+    "html_ui/Pages/VCockpit/Instruments/NavSystems/WTE550/MKP/MKP.html"
   ],
   "total_package_size": "00000000000000000000",
   "release_notes": {

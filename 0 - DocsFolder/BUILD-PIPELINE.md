@@ -20,6 +20,8 @@ FS2020 P180 2.0.6: the same list replaces `FFX21/FMC/WT21_FMC.html` with the sto
 
 737: a short override of `wtb38m_cdu.html` imports the sim's `CDU.js` and `lim_737_cdu.js`.
 
+Praetor 600: `globally_overriden_base_sim_files` replaces `NavSystems/WTE550/MKP/MKP.html` with the stock page plus `lim_e550_mkp.js`. Export starts on. When the adaptive flight display loads that script, WEBSOCKETS is added under MAINTENANCE.
+
 747-8, 747-400 GST, and 747-400 LCF: the same pattern, importing the sim's CDU script and `lim747_cdu.js`.
 
 UNS-1: `WTUns1.js` in this package is a patched Working Title UNS-1 instrument. The HTML overrides import that file and `LimUns1Inject.js`. `Uns1Plugin.xml` loads `Uns1CduPlugins.js`. The 707 and Saab 340 panel files point those cockpits at the LiM UNS page.

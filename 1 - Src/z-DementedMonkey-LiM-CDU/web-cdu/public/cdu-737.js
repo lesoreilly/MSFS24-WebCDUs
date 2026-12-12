@@ -8,7 +8,7 @@
     const t = String(fmcType || '');
     if (t === 'wt737') return true;
     if (t.indexOf('wt737/') !== 0) return false;
-    if (t === 'wt737/wt747' || t === 'wt737/uns1' || t === 'wt737/atr' || t === 'wt737/pmdg737' || t === 'wt737/pmdg777' || t === 'wt737/ascrj' || t === 'wt737/bb757') return false;
+    if (t === 'wt737/wt747' || t === 'wt737/uns1' || t === 'wt737/atr' || t === 'wt737/pmdg737' || t === 'wt737/pmdg777' || t === 'wt737/ascrj' || t === 'wt737/bb757' || t === 'wt737/E550_MKP') return false;
     return true;
   }
 

@@ -10,7 +10,7 @@
     if (t === 'wt737') return true;
     if (t.indexOf('wt737/') !== 0) return false;
     // Dedicated faces — not the generic 737 bezel
-    if (t === 'wt737/wt747' || t === 'wt737/uns1' || t === 'wt737/atr' || t === 'wt737/pmdg737' || t === 'wt737/pmdg777' || t === 'wt737/ascrj' || t === 'wt737/bb757') return false;
+    if (t === 'wt737/wt747' || t === 'wt737/uns1' || t === 'wt737/atr' || t === 'wt737/pmdg737' || t === 'wt737/pmdg777' || t === 'wt737/ascrj' || t === 'wt737/bb757' || t === 'wt737/E550_MKP') return false;
     return true;
   }
 
@@ -22,6 +22,7 @@
     if (fmcType === 'wt737/atr') return 'atr.html';
     if (fmcType === 'wt737/ascrj') return 'crj.html';
     if (fmcType === 'wt737/bb757') return '757.html';
+    if (fmcType === 'wt737/E550_MKP') return 'e550.html';
     if (fmcType === 'wt737/pmdg737') return 'pmdg737.html';
     if (fmcType === 'wt737/pmdg777') return 'pmdg777.html';
     // iFly 737 MAX uses the FANS 2/B legend set on 737.html
