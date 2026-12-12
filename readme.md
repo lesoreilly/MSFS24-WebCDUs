@@ -21,6 +21,7 @@ The browser faces are HTML and CSS. Install, the WEBSOCKETS pages, and the relay
 | 747-400 GST | 2.1.6 | 747-400 CRT | MENU, RSK 5 |
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
+| Praetor 600 | — | E550 MKP | MAINTENANCE, WEBSOCKETS |
 
 Every aircraft starts with export on when nothing has been saved for that title. A saved off stays off.
 
@@ -38,7 +39,6 @@ These aircraft have no WEBSOCKETS page. The hub follows the sim aircraft title.
 | Aerosoft CRJ | CRJ. Face and keys |
 | iFly 737 | iFly 737 CDU, FANS 2/B 737 page. Screen only. Keys are not connected |
 | iniBuilds A300 | No bezel. 1.1.5 publishes no screen. Passthrough only |
-| Working Title Praetor 600 | E550 MKP. Export starts on. No in-sim WEBSOCKETS page |
 
 ## MSFS 2020
 
@@ -71,7 +71,7 @@ CJ4, King Air, Hawker, and the 2024 P180 attach with the avionics plugin `html_u
 
 Citation X, the 737, and the 747 use a short HTML override of the sim's CDU page. That page imports the sim's own avionics script, then a small LiM hook.
 
-The Praetor 600 uses the same kind of override for `MKP.html`. That page imports the sim's `MKP.js`, then `lim_e550_mkp.js`. Export starts on at `127.0.0.1:8088`. The protocol is `wt737/E550_MKP`. There is no in-sim WEBSOCKETS page. The charts package is separate and does not load this script.
+The Praetor 600 uses the same kind of override for `MKP.html`. That page imports the sim's `MKP.js`, then `lim_e550_mkp.js`. Export starts on at `127.0.0.1:8088`. The protocol is `wt737/E550_MKP`. When the adaptive flight display loads that script, WEBSOCKETS is added under MAINTENANCE.
 
 The UNS-1 is the exception that ships avionics code. `WTUns1.js` is a patched copy of the Working Title UNS-1 instrument, loaded by an HTML override, with `Uns1Plugin.xml` and `LimUns1Inject.js` beside it.
 
