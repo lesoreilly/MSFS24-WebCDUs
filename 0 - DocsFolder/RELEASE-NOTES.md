@@ -2,6 +2,10 @@
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.8`.
 
+## What is new in 2.0.8
+
+- Praetor export no longer opens a new websocket every second while the hub is closed. A refused connection was blocking the sim and dropping it to a few frames per second. It now waits 30 seconds between tries, the same as the other aircraft.
+
 # Release 2.0.7
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.7`.

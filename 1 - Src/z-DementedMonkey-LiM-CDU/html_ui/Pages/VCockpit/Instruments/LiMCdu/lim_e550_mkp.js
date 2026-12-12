@@ -608,31 +608,35 @@
   }
 
   function connect(ip, port) {
-    closeSocket();
     var host = ip || '127.0.0.1';
     var p = port || 8088;
+    connectStarted = Date.now();
+    nextConnect = connectStarted + 30000;
+    var ws;
     try {
-      socket = new WebSocket('ws://' + host + ':' + p);
+      ws = new WebSocket('ws://' + host + ':' + p);
     } catch (e) {
       socket = null;
       setStatus('DISC');
       return;
     }
+    socket = ws;
     setStatus('DISC');
-    socket.onopen = function () {
+    ws.onopen = function () {
+      nextConnect = 0;
       setStatus('CONN');
       send('mcduConnected');
       broadcast(true);
     };
-    socket.onclose = function () {
-      socket = null;
+    ws.onclose = function () {
+      if (socket === ws) socket = null;
       lastPayload = '';
       setStatus(config.enabled ? 'DISC' : 'OFF');
     };
-    socket.onerror = function () {
+    ws.onerror = function () {
       setStatus(config.enabled ? 'DISC' : 'OFF');
     };
-    socket.addEventListener('message', function (event) {
+    ws.addEventListener('message', function (event) {
       var msg = event.data;
       if (msg === 'requestUpdate') {
         broadcast(true);
@@ -652,20 +656,36 @@
   }
 
   var lastConnectKey = '';
+  var nextConnect = 0;
+  var connectStarted = 0;
 
   function ensureSocket() {
     loadConfig();
     if (!config.enabled) {
       lastConnectKey = '';
+      nextConnect = 0;
       closeSocket();
       setStatus('OFF');
       return;
     }
     var key = String(config.ip) + ':' + String(config.port);
-    if (!connected() || key !== lastConnectKey) {
+    if (key !== lastConnectKey) {
       lastConnectKey = key;
-      connect(config.ip, config.port);
+      nextConnect = 0;
+      closeSocket();
     }
+    var now = Date.now();
+    // A refused websocket blocks Coherent GT for about two seconds. Leave a
+    // connecting socket alone, and wait before opening another.
+    if (socket && socket.readyState === 0) {
+      if (!connectStarted || now - connectStarted < 8000) return;
+      closeSocket();
+      nextConnect = now + 30000;
+      return;
+    }
+    if (socket && socket.readyState !== 3) return;
+    if (nextConnect && now < nextConnect) return;
+    connect(config.ip, config.port);
   }
 
   function maintain() {
