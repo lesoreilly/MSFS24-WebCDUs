@@ -1,3 +1,7 @@
+# Release 2.0.8
+
+The Community package is `z-DementedMonkey-LiM-CDU-v2.0.8`.
+
 # Release 2.0.7
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.7`.

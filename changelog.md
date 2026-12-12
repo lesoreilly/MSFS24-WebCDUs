@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.8 — 2026-12-11
+
+The package folder is `z-DementedMonkey-LiM-CDU-v2.0.8`.
+
 ## 2.0.7 — 2026-12-11
 
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.7`.
