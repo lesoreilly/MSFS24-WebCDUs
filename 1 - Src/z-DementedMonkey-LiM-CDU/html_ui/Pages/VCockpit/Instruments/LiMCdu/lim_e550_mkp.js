@@ -193,10 +193,11 @@
   }
 
   function scratchpad() {
-    var bus = g['__wtfusion-shared-data-bus'];
-    if (!bus || !bus.dataItemEntries || typeof bus.dataItemEntries.get !== 'function') return '';
+    var root = g['__wtfusion-shared-data-bus'];
+    var data = root && root.data && root.data.dataItemEntries ? root.data : root;
+    if (!data || !data.dataItemEntries || typeof data.dataItemEntries.get !== 'function') return '';
     try {
-      var label = bus.dataItemEntries.get('mkp_display_text');
+      var label = data.dataItemEntries.get('mkp_display_text');
       var entry = label && label.dataItemEntries && label.dataItemEntries.get(1);
       var current = entry && entry.current;
       if (!current || (current.status !== 1 && current.status !== 4) || current.value == null) return '';
@@ -363,8 +364,8 @@
 /**
  * Praetor scratchpad socket. The Adaptive Flight Display loads this file
  * from the e550-charts plugin slot. It does not register a chart source.
- * Scratchpad text comes from __wtfusion-shared-data-bus. Keys go out as
- * H:WT_E550_MKP_<index>_PC_ events. Export starts on at 127.0.0.1:8088.
+ * Scratchpad text comes from __wtfusion-shared-data-bus.data. Keys go out as
+ * H:E550_MKP_{L|R}_ events. Export starts on at 127.0.0.1:8088.
  */
 (function () {
   'use strict';
@@ -418,10 +419,11 @@
   }
 
   function labelValue(label, index) {
-    var rootBus = bus || g['__wtfusion-shared-data-bus'];
-    if (!rootBus || !rootBus.dataItemEntries || typeof rootBus.dataItemEntries.get !== 'function') return undefined;
+    var rootBus = g['__wtfusion-shared-data-bus'] || bus;
+    var data = rootBus && rootBus.data && rootBus.data.dataItemEntries ? rootBus.data : rootBus;
+    if (!data || !data.dataItemEntries || typeof data.dataItemEntries.get !== 'function') return undefined;
     try {
-      var group = rootBus.dataItemEntries.get(label);
+      var group = data.dataItemEntries.get(label);
       var entry = group && group.dataItemEntries && group.dataItemEntries.get(index);
       var current = entry && entry.current;
       if (!current || (current.status !== 1 && current.status !== 4)) return undefined;
@@ -724,48 +726,37 @@
     } catch (e) { /* ignore */ }
   }
 
-  function mapKey(key) {
-    if (!key) return null;
-    var k = String(key).toUpperCase();
-    if (k === 'CLEAR' || k === 'CLR' || k === 'CLR_DEL' || k === 'BACKSPACE') return 'KEY_CLR_DEL';
-    if (k === 'DELETE' || k === 'CLR_DEL_LONG') return 'KEY_CLR_DEL_LONG';
-    if (k === 'ENTER') return 'KEY_ENTER';
-    if (k === 'DOT' || k === 'PERIOD' || k === '.') return 'KEY_PERIOD';
-    if (k === 'SLASH' || k === '/') return 'KEY_SLASH';
-    if (k === 'SPACE' || k === 'SP' || k === ' ') return 'KEY_SP';
-    if (k === 'PLUS' || k === '+') return 'KEY_PLUS';
-    if (k === 'MINUS' || k === '-') return 'KEY_MINUS';
-    if (k === 'PLUS_MINUS') return 'KEY_MINUS';
-    if (k === 'KEYBOARD_MODE_TOGGLE') return 'KEYBOARD_MODE_TOGGLE';
-    if (k === 'KEYBOARD_MODE_OFF') return 'KEYBOARD_MODE_OFF';
-    if (k.length === 1 && ((k >= 'A' && k <= 'Z') || (k >= '0' && k <= '9'))) return 'KEY_' + k;
-    if (k.indexOf('KEY_') === 0) return k;
+  function panelSuffix(key) {
+    var k = String(key || '').toUpperCase();
+    if (k === 'CLEAR' || k === 'CLR' || k === 'BACKSPACE') return 'CLR_DEL';
+    if (k === 'DELETE') return 'CLR_DEL_LONG';
+    if (k === 'DOT' || k === '.') return 'PERIOD';
+    if (k === '/') return 'SLASH';
+    if (k === 'SPACE' || k === ' ') return 'SP';
+    if (k === '+') return 'PLUS';
+    if (k === '-') return 'MINUS';
+    if (k.length === 1 && ((k >= 'A' && k <= 'Z') || (k >= '0' && k <= '9'))) return k;
+    if (k === 'SP' || k === 'SLASH' || k === 'PERIOD' || k === 'PLUS' || k === 'MINUS' || k === 'PLUS_MINUS' || k === 'ENTER' || k === 'CLR_DEL' || k === 'CLR_DEL_LONG') return k;
+    if (k.indexOf('KEY_') === 0) return panelSuffix(k.substring(4));
     return null;
   }
 
   function applyKey(index, key) {
     var raw = String(key || '').toUpperCase();
+    if (raw === 'KEYBOARD_MODE_TOGGLE' || raw === 'KEYBOARD_MODE_OFF') {
+      sendH(index, raw);
+      return;
+    }
     if (CCP_KEYS[raw]) {
       sendCcp(index, raw);
       return;
     }
-    if (PANEL_KEYS[raw] && raw !== 'ENTER' && raw !== 'CLR_DEL' && raw !== 'CLR_DEL_LONG') {
-      sendPanel(index, raw);
-      return;
-    }
-    var event = mapKey(key);
-    if (!event) return;
-    if (event === 'KEYBOARD_MODE_TOGGLE' || event === 'KEYBOARD_MODE_OFF') {
-      sendH(index, event);
-      return;
-    }
-    var keyboardOn = displays[index] && displays[index].keyboard;
-    if (!keyboardOn) {
-      sendH(index, 'KEYBOARD_MODE_TOGGLE');
-      setTimeout(function () { sendH(index, event); }, 50);
-      return;
-    }
-    sendH(index, event);
+    var suffix = PANEL_KEYS[raw] ? raw : panelSuffix(key);
+    if (!suffix) return;
+    // Keyboard mode captures the sim mouse and ignores the next panel key.
+    // A web press is a panel key, so leave that mode instead of entering it.
+    if (displays[index] && displays[index].keyboard) sendH(index, 'KEYBOARD_MODE_OFF');
+    sendPanel(index, suffix);
   }
 
   function sampleInstrument() {

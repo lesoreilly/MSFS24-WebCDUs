@@ -7,6 +7,8 @@ The Community package is `z-DementedMonkey-LiM-CDU-v2.0.9`.
 2.0.9 is the 2.0.8 package plus this change:
 
 - Praetor scratchpad export loads from the Adaptive Flight Display plugin slot `e550-charts`. The script reads the shared scratchpad bus and does not replace `MKP.html`. Export starts on at `127.0.0.1:8088`. WEBSOCKETS is added under MAINTENANCE.
+- Praetor web keys are panel H events, `H:E550_MKP_L_` and `H:E550_MKP_R_`. Typing a letter does not turn keyboard-entry mode on.
+- The web scratchpad reads `__wtfusion-shared-data-bus.data`, the same object the MKP display reads.
 
 # Release 2.0.8
 
