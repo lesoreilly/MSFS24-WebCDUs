@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Plugins>
+  <Plugin target="e550-charts">coui://html_ui/Pages/VCockpit/Instruments/LiMCdu/lim_e550_mkp.js</Plugin>
+</Plugins>

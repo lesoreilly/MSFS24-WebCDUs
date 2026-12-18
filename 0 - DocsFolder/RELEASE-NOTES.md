@@ -2,6 +2,12 @@
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.9`.
 
+## What is new in 2.0.9
+
+2.0.9 is the 2.0.8 package plus this change:
+
+- Praetor scratchpad export loads from the Adaptive Flight Display plugin slot `e550-charts`. The script reads the shared scratchpad bus and does not replace `MKP.html`. Export starts on at `127.0.0.1:8088`. WEBSOCKETS is added under MAINTENANCE.
+
 # Release 2.0.8
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.8`.
@@ -17,7 +23,7 @@ The Community package is `z-DementedMonkey-LiM-CDU-v2.0.7`.
 ## What is new in 2.0.7
 
 - Praetor E550 MKP web face with left and right scratchpads, the cockpit keypad, and the display-unit cluster. The hub opens it when the sim sends `wt737/E550_MKP`.
-- Praetor scratchpad export is in this package. `MKP.html` loads `lim_e550_mkp.js`. Export starts on at `127.0.0.1:8088`. When the adaptive flight display loads that script, WEBSOCKETS is added under MAINTENANCE.
+- Praetor scratchpad export is in this package. `MKP.html` loads `lim_e550_mkp.js`. Export starts on at `127.0.0.1:8088`. The script stays off the Adaptive Flight Display. See `E550-1.1.2-MKP.md`.
 
 # Release 2.0.6
 
@@ -110,7 +116,7 @@ The LiM Charts plugin stays. It installs beside this package and the two run tog
 
 ## Install
 
-Download the MSFS 2024 zip or the MSFS 2020 zip from this release. Use the MSFS 2024 zip in the MSFS 2024 Community folder. Use the MSFS 2020 zip in the MSFS 2020 Community folder. The folder inside either zip is `z-DementedMonkey-LiM-CDU-v2.0.6`.
+Download the MSFS 2024 zip or the MSFS 2020 zip from this release. Use the MSFS 2024 zip in the MSFS 2024 Community folder. Use the MSFS 2020 zip in the MSFS 2020 Community folder. The folder inside either zip is `z-DementedMonkey-LiM-CDU-v2.0.9`.
 
 Double-click `web-cdu/start-web-cdu.cmd` and leave that window open. Open the URL it prints. Press Ctrl+C in that window to stop the hub. The CDU screen stays dark until the unit in the aircraft has power. If Node.js is not already on the PC, that script downloads a portable copy into `web-cdu/runtime/` the first time and then starts the hub.
 
@@ -131,7 +137,7 @@ Leave the flight and start it again after you install, so the sim loads the new 
 | 747-400 GST | 2.1.6 | 747-400 CRT | MENU, RSK 5 |
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
-| Praetor 600 | 1.1.1 | E550 MKP | MAINTENANCE, WEBSOCKETS |
+| Praetor 600 | 1.1.2 | E550 MKP | MAINTENANCE, WEBSOCKETS |
 
 Export starts on for every aircraft. A saved off stays off. That choice is stored per aircraft title.
 

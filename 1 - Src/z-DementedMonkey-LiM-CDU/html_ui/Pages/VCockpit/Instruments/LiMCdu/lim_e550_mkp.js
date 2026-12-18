@@ -361,8 +361,9 @@
 })();
 
 /**
- * Praetor scratchpad socket. MKP.html in this package loads this file.
- * Display text is read from the MKP page. Keys go out as
+ * Praetor scratchpad socket. The Adaptive Flight Display loads this file
+ * from the e550-charts plugin slot. It does not register a chart source.
+ * Scratchpad text comes from __wtfusion-shared-data-bus. Keys go out as
  * H:WT_E550_MKP_<index>_PC_ events. Export starts on at 127.0.0.1:8088.
  */
 (function () {
@@ -388,18 +389,6 @@
   var bus = null;
   var booted = false;
 
-  function LimMkpPlugin(binder) {
-    this.binder = binder;
-  }
-
-  LimMkpPlugin.prototype.onInstalled = function () {
-    boot();
-  };
-
-  LimMkpPlugin.prototype.getChartsSources = function () {
-    return [];
-  };
-
   function boot() {
     if (booted) return;
     booted = true;
@@ -407,7 +396,7 @@
     setTimeout(function () {
       maintain();
       setInterval(maintain, 1000);
-      setInterval(sampleInstrument, 100);
+      setInterval(sample, 100);
     }, 400 + Math.floor(Math.random() * 800));
   }
 
@@ -825,7 +814,8 @@
     var i;
     for (i = 1; i <= 2; i++) {
       var text = labelValue('mkp_display_text', i);
-      var keyboard = labelValue('mkp_keyboard_mode', i) === true;
+      var keyboardValue = labelValue('mkp_keyboard_mode', i);
+      var keyboard = keyboardValue === undefined ? displays[i].keyboard : keyboardValue === true;
       if (text === undefined) text = displays[i].text;
       text = text == null ? '' : String(text);
       if (text.length > MAX_LEN) text = text.slice(0, MAX_LEN);
@@ -838,22 +828,10 @@
     return typeof MkpInstrument === 'function' || document.getElementsByClassName('mkp-display').length > 0;
   }
 
-  function hookMkp() {
-    if (typeof MkpInstrument !== 'function' || !MkpInstrument.prototype || MkpInstrument.prototype.__limWte550Hooked) return;
-    var orig = MkpInstrument.prototype.Update;
-    MkpInstrument.prototype.__limWte550Hooked = true;
-    MkpInstrument.prototype.Update = function () {
-      if (typeof orig === 'function') orig.apply(this, arguments);
-      try { sampleInstrument(); } catch (e) { /* keep the socket up */ }
-    };
+  function sample() {
+    if (onMkpPage()) sampleInstrument();
+    else sampleBus();
   }
-
-  var bootSocket = boot;
-  boot = function () {
-    if (!onMkpPage()) return;
-    hookMkp();
-    bootSocket();
-  };
 
   function amOwnerOrSend() {
     var cur = readOwner();
@@ -870,8 +848,8 @@
       return;
     }
     ensureSocket();
-    sampleInstrument();
+    sample();
   };
 
-  if (onMkpPage()) setTimeout(boot, 0);
+  setTimeout(boot, 0);
 })();

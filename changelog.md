@@ -1,8 +1,10 @@
 # Changelog
 
-## 2.0.9 — 2026-12-12
+## 2.0.9 — 2026-12-18
 
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.9`.
+
+- 2.0.9 is the 2.0.8 package plus this change. Praetor scratchpad export loads from the Adaptive Flight Display plugin slot `e550-charts`. The script reads the shared scratchpad bus and does not replace `MKP.html`. Export starts on at `127.0.0.1:8088`. WEBSOCKETS is added under MAINTENANCE.
 
 ## 2.0.8 — 2026-12-12
 
@@ -15,7 +17,7 @@ The package folder is `z-DementedMonkey-LiM-CDU-v2.0.8`.
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.7`.
 
 - Praetor E550 MKP web face (`e550.html`) with left and right scratchpads, the cockpit keypad, and the display-unit cluster. Opens when the sim sends `wt737/E550_MKP`.
-- Praetor scratchpad export loads from this package. `MKP.html` imports `lim_e550_mkp.js`. Export starts on at `127.0.0.1:8088`. When the adaptive flight display loads that script, WEBSOCKETS is added under MAINTENANCE.
+- Praetor scratchpad export loads from this package. `MKP.html` imports `lim_e550_mkp.js`. Export starts on at `127.0.0.1:8088`. The script stays off the Adaptive Flight Display. See `0 - DocsFolder/E550-1.1.2-MKP.md`.
 
 ## 2.0.6 — 2026-11-14
 
