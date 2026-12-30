@@ -4,7 +4,7 @@
 
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.10`.
 
-- TC Planes DH8D browser face. The face uses the UNS-1 5-inch layout. The aircraft bridge sends `wt737/dh8d`. The FMS WEBSOCKETS page is DATA page 1, RSK 5 MAINT, then RSK 1. Export starts on at `127.0.0.1:8088`. IP and port can point at another PC.
+- TC Planes DH8D browser face. The face uses the UNS-1 5-inch layout. The aircraft bridge sends `wt737/dh8d`. The FMS WEBSOCKETS page is DATA page 1, RSK 5 MAINT, then RSK 1. Export starts on at `127.0.0.1:8088`. IP and port can point at another PC. CPT shows the screen as soon as the page connects. CPT, FO, and BOTH stay visible above the face.
 
 ## 2.0.9 — 2026-12-18
 

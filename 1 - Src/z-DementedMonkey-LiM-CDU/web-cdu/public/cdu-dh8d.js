@@ -177,6 +177,11 @@
       backoff = 500;
       socket.send('requestUpdate');
       setStatus(false);
+      setTimeout(function () {
+        if (socket && socket.readyState === WebSocket.OPEN && !legacy.left && !legacy.right) {
+          socket.send('requestUpdate');
+        }
+      }, 400);
     };
 
     socket.onmessage = function (ev) {
