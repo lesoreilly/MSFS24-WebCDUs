@@ -6,7 +6,7 @@ One Community package, `z-DementedMonkey-LiM-CDU-v{version}`, exports the CDU sc
 
 Charts and Navigraph login are not part of this package.
 
-The MSFS 2020 zip is for the 2020 CJ4 (Working Title WT21 2.0.4), the 2020 FlightFX Piaggio P180 2.0.6, and the 2020 FlightFX Citation X 1.3.8. The CJ4 plugin attaches, and WEBSOCKETS is on IDX, page 2, RSK 5. The P180 2.0.6 FMC has no plugin. That zip loads `FFX21/FMC/WT21_FMC.html` and then `lim_p180_fmc.js`. Export stays on. That FMC has no page that can turn it off. The Citation X 1.3.8 has no SETTINGS page. That zip sends the screen through the HTML override of `VTX21/FMC/WT21_FMC.html`. Export stays on.
+The MSFS 2020 zip is for the 2020 CJ4 (Working Title WT21 2.0.4), the 2020 FlightFX Piaggio P180 2.0.6, the 2020 FlightFX Citation X 1.3.8, and the TC Planes DH8D. The DH8D aircraft package version is TBD. The CJ4 plugin attaches, and WEBSOCKETS is on IDX, page 2, RSK 5. The P180 2.0.6 FMC has no plugin. That zip loads `FFX21/FMC/WT21_FMC.html` and then `lim_p180_fmc.js`. Export stays on. That FMC has no page that can turn it off. The Citation X 1.3.8 has no SETTINGS page. That zip sends the screen through the HTML override of `VTX21/FMC/WT21_FMC.html`. Export stays on.
 
 ## Install
 
@@ -74,7 +74,7 @@ The page stores export, IP, and port for that aircraft title. Every aircraft sta
 | Praetor 600 | MAINTENANCE, WEBSOCKETS. Export starts on at `127.0.0.1:8088` |
 | TC Planes DH8D | DATA page 1, RSK 5 MAINT, then LSK 2 on S/W 3000. S/W 2000 uses MAINT RSK 1 |
 
-The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed in https://github.com/tcplanes/DH8D-fs/pull/22. Tested against package 0.6.13. The browser face is the UNS-1 5 in layout. The protocol is `wt737/dh8d`. SPAD pages are `0 - DocsFolder/SPAD CDU Files/DH8_FMS1.txt` and `DH8_FMS2.txt`.
+The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed in https://github.com/tcplanes/DH8D-fs/pull/22. The aircraft package version is TBD. The browser face is the UNS-1 5 in layout. The protocol is `wt737/dh8d`. SPAD pages are `0 - DocsFolder/SPAD CDU Files/DH8_FMS1.txt` and `DH8_FMS2.txt`.
 
 A WT21 title this package does not recognise still uses the CJ4 face. The plate reads "WT21 Default".
 
