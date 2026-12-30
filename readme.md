@@ -2,7 +2,7 @@
 
 Web CDU for Microsoft Flight Simulator 2024. Modified from [dementedmonkey/cj4-mcdu](https://github.com/dementedmonkey/cj4-mcdu) 0.10.0. This fork stays under GPL-3. See `LICENSE`. The package name credits Demented Monkey and LiM together.
 
-Release 2.0.9. The sim package is `z-DementedMonkey-LiM-CDU-v2.0.9`. MSFS 2024 and MSFS 2020 each have their own zip. The browser hub is Node, started with `web-cdu/start-web-cdu.cmd`. There is no packaged exe. Ports live in `web-cdu/cdu-server.cfg`.
+Release 2.0.10. The sim package is `z-DementedMonkey-LiM-CDU-v2.0.10`. MSFS 2024 and MSFS 2020 each have their own zip. The browser hub is Node, started with `web-cdu/start-web-cdu.cmd`. There is no packaged exe. Ports live in `web-cdu/cdu-server.cfg`.
 
 The browser faces are HTML and CSS. Install, the WEBSOCKETS pages, and the relay are in `0 - DocsFolder/USER-MANUAL.md`. Build steps are in `0 - DocsFolder/BUILD-PIPELINE.md`.
 
@@ -22,6 +22,9 @@ The browser faces are HTML and CSS. Install, the WEBSOCKETS pages, and the relay
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Praetor 600 | 1.1.2 | E550 MKP | MAINTENANCE, WEBSOCKETS |
+| TC Planes DH8D | 0.6.13 | UNS-1 5 in | DATA page 1, RSK 5 MAINT, then LSK 2 |
+
+The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed in https://github.com/tcplanes/DH8D-fs/pull/22.
 
 Every aircraft starts with export on when nothing has been saved for that title. A saved off stays off.
 
@@ -72,6 +75,8 @@ CJ4, King Air, Hawker, and the 2024 P180 attach with the avionics plugin `html_u
 Citation X, the 737, and the 747 use a short HTML override of the sim's CDU page. That page imports the sim's own avionics script, then a small LiM hook.
 
 The Praetor 600 loads `lim_e550_mkp.js` from `html_ui/Plugins/lim-e550-mkp.xml`, target `e550-charts`. Every Adaptive Flight Display runs that script. It reads the shared scratchpad bus and does not replace `MKP.html`. Export starts on at `127.0.0.1:8088`. The protocol is `wt737/E550_MKP`. WEBSOCKETS is added under MAINTENANCE. See `0 - DocsFolder/E550-1.1.2-MKP.md`.
+
+The TC Planes DH8D keeps its own WASM CDU. The browser face uses the UNS-1 5-inch layout. The aircraft bridge page reads `dh8d_cdu_state`, sends `wt737/dh8d` to the address on the FMS WEBSOCKETS page, and turns browser keys into the FMS key queue. That page is DATA page 1, RSK 5 MAINT, then LSK 2 on S/W 3000. S/W 2000 uses MAINT RSK 1, which was blank. Export starts on at `127.0.0.1:8088`. The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed in https://github.com/tcplanes/DH8D-fs/pull/22.
 
 The UNS-1 is the exception that ships avionics code. `WTUns1.js` is a patched copy of the Working Title UNS-1 instrument, loaded by an HTML override, with `Uns1Plugin.xml` and `LimUns1Inject.js` beside it.
 

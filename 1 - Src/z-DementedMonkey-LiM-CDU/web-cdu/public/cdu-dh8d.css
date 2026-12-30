@@ -1,0 +1,57 @@
+.screen.off .fmc-letter {
+  visibility: hidden;
+}
+
+.screen.off {
+  background: #000;
+}
+
+.unit[hidden] {
+  display: none !important;
+}
+
+/* Other faces keep CPT / FO / BOTH on the captain bezel. Page-centered
+   placement drops the control into the gap when BOTH shows two units. */
+#unit > .uns-side {
+  top: calc(0.02 * var(--inch));
+  right: calc(0.40 * var(--inch));
+  left: auto;
+  transform: none;
+}
+
+#unit > .uns-side button {
+  min-width: calc(0.38 * var(--inch));
+  height: calc(0.20 * var(--inch));
+  font-size: calc(0.085 * var(--inch));
+}
+
+#unit .status {
+  top: calc(0.06 * var(--inch));
+  right: auto;
+  left: calc(0.40 * var(--inch));
+}
+
+/* Same 5-inch shrink as the UNS BOTH face, and allow a single unit to fit too. */
+.unit[data-face="5in"] {
+  --inch: max(
+    48px,
+    min(
+      calc((100vw - 24px) / var(--bezel-w)),
+      calc((100dvh - 60px) / var(--bezel-h))
+    )
+  );
+  min-width: 0;
+  min-height: 0;
+  width: calc(var(--bezel-w) * var(--inch));
+  height: calc(var(--bezel-h) * var(--inch));
+}
+
+.app.both .unit[data-face="5in"] {
+  --inch: max(
+    48px,
+    min(
+      calc((100vw - 48px) / 2 / var(--bezel-w)),
+      calc((100dvh - 80px) / var(--bezel-h))
+    )
+  );
+}

@@ -56,7 +56,7 @@ That port is 8320. Set `winCtrlPort=0` to turn it off. Do not run MobiFlight Con
 
 `winCtrlExporter=auto` reads the sim aircraft title and starts the matching screen reader. Set `winCtrlExporter=off` to leave the readers off. The aircraft name and the screen type come from that title. There is no tag or aircraft name to set in `cdu-server.cfg`.
 
-Planes with a LiM WEBSOCKETS page (CJ4, King Air, P180, Hawker, Citation X, 737, 747, 707, Saab 340) do not use a reader. When one of those is connected on `simPort`, that feed is the one the browser and SPAD see.
+Planes with a LiM WEBSOCKETS page (CJ4, King Air, P180, Hawker, Citation X, 737, 747, 707, Saab 340, Praetor 600, TC Planes DH8D) do not use a reader. When one of those is connected on `simPort`, that feed is the one the browser and SPAD see.
 
 ## WEBSOCKETS page
 
@@ -72,6 +72,9 @@ The page stores export, IP, and port for that aircraft title. Every aircraft sta
 | 707 | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Praetor 600 | MAINTENANCE, WEBSOCKETS. Export starts on at `127.0.0.1:8088` |
+| TC Planes DH8D | DATA page 1, RSK 5 MAINT, then LSK 2 on S/W 3000. S/W 2000 uses MAINT RSK 1 |
+
+The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed in https://github.com/tcplanes/DH8D-fs/pull/22. Tested against package 0.6.13. The browser face is the UNS-1 5 in layout. The protocol is `wt737/dh8d`. SPAD pages are `0 - DocsFolder/SPAD CDU Files/DH8_FMS1.txt` and `DH8_FMS2.txt`.
 
 A WT21 title this package does not recognise still uses the CJ4 face. The plate reads "WT21 Default".
 
@@ -79,7 +82,7 @@ A WT21 title this package does not recognise still uses the CJ4 face. The plate 
 
 `?screen=1` is the left CDU, `?screen=2` is the right CDU, and `?screen=both` shows them side by side. Dual CDUs also have CPT, FO, and BOTH on the face. The King Air C90 and the P180 are a single CDU, so that switch is hidden.
 
-The UNS page has a 4 IN / 5 IN switch. A 707 payload opens the 5 in face. A Saab 340 payload opens the 4 in face.
+The UNS page has a 4 IN / 5 IN switch. A 707 payload opens the 5 in face. A Saab 340 payload opens the 4 in face. A TC Planes DH8D payload opens the DH8D face, which uses the UNS-1 5-inch layout.
 
 Key clicks play a short click. The first click may be silent until the browser allows audio.
 

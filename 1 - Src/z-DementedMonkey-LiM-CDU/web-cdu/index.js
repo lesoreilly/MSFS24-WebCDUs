@@ -358,8 +358,33 @@ function sendRelaySnapshot(ws) {
   if (alias) sendSafe(ws, alias);
 }
 
+function rememberDh8dUpdate(text) {
+  if (text.indexOf('update:wt737/dh8d:') !== 0) {
+    if (text.indexOf('update:') === 0) {
+      lastDh8dUpdate.left = '';
+      lastDh8dUpdate.right = '';
+    }
+    return;
+  }
+  try {
+    const payload = JSON.parse(text.slice('update:wt737/dh8d:'.length));
+    if (payload && payload.left) lastDh8dUpdate.left = text;
+    if (payload && payload.right) lastDh8dUpdate.right = text;
+  } catch (_) { /* ignore a partial frame */ }
+}
+
+function sendDh8dSnapshot(ws) {
+  if (lastDh8dUpdate.left) sendSafe(ws, lastDh8dUpdate.left);
+  if (lastDh8dUpdate.right && lastDh8dUpdate.right !== lastDh8dUpdate.left) {
+    sendSafe(ws, lastDh8dUpdate.right);
+  }
+}
+
 let simClients = 0;
 let lastFromSim = '';
+// DH8D sends left and right as separate updates. Keep both so a browser
+// that opens CPT can paint before the sim answers requestUpdate.
+const lastDh8dUpdate = { left: '', right: '' };
 let lastFromSimViaWinCtrl = false;
 let winCtrlClients = 0;
 let winCtrlAnnounced = false;
@@ -379,7 +404,7 @@ function aircraftIdent(title, livery) {
   const paint = String(livery || '').replace(/\s+/g, ' ').trim();
   let base = '';
   if (text) {
-    const type = text.match(/\b(737-(?:600|700|800|900)(?:ER)?|777-(?:200(?:ER|LR)?|300ER)|777-?F|CRJ-?(?:550|700|900|1000)|A300(?:-600)?|ATR[\s-]?(?:42|72))\b/i);
+    const type = text.match(/\b(737-(?:600|700|800|900)(?:ER)?|777-(?:200(?:ER|LR)?|300ER)|777-?F|CRJ-?(?:550|700|900|1000)|A300(?:-600)?|ATR[\s-]?(?:42|72)|DH8D(?:-fs)?)\b/i);
     const variation = text.match(/\b(BBJ?\d+|BCF|BDSF)\b/i);
     if (!type) base = text;
     else {
@@ -438,6 +463,7 @@ function attachMirror(wss, label) {
       if (role === 'sim' && text.indexOf('update:') === 0) {
         lastFromSim = text;
         lastFromSimViaWinCtrl = false;
+        rememberDh8dUpdate(text);
         const next = planeFromUpdate(text);
         if (next && next !== plane) {
           plane = next;
@@ -447,6 +473,9 @@ function attachMirror(wss, label) {
       // When only WinCtrl is feeding screens, answer browser refresh ourselves.
       // Each live frame is one CDU, so replay both cached sides. Sending only
       // the latest frame leaves the other CDU blank until its text changes.
+      if (text === 'requestUpdate' && role === 'browser' && ws.readyState === OPEN) {
+        sendDh8dSnapshot(ws);
+      }
       if (text === 'requestUpdate' && simClients === 0 && ws.readyState === OPEN) {
         const cachedLeft = lastWinCtrlDm.left;
         const cachedRight = lastWinCtrlDm.right;
@@ -489,7 +518,11 @@ function attachMirror(wss, label) {
       if (role === 'sim') {
         simClients = Math.max(0, simClients - 1);
         console.log(plane ? 'Sim disconnected: ' + plane : 'Sim disconnected');
-        if (simClients === 0) console.log('Waiting for simulator...');
+        if (simClients === 0) {
+          lastDh8dUpdate.left = '';
+          lastDh8dUpdate.right = '';
+          console.log('Waiting for simulator...');
+        }
         fanout(powerOffMessage);
       } else if (role === 'browser') {
         console.log('Browser disconnected');
