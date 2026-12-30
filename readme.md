@@ -22,7 +22,7 @@ The browser faces are HTML and CSS. Install, the WEBSOCKETS pages, and the relay
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Praetor 600 | 1.1.2 | E550 MKP | MAINTENANCE, WEBSOCKETS |
-| TC Planes DH8D | 0.6.13 | UNS-1 5 in | DATA page 1, RSK 5 MAINT, then LSK 2 |
+| TC Planes DH8D | TBD | UNS-1 5 in | DATA page 1, RSK 5 MAINT, then LSK 2 |
 
 The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed in https://github.com/tcplanes/DH8D-fs/pull/22.
 
