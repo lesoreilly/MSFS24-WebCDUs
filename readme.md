@@ -22,7 +22,7 @@ The browser faces are HTML and CSS. Install, the WEBSOCKETS pages, and the relay
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Praetor 600 | 1.1.2 | E550 MKP | MAINTENANCE, WEBSOCKETS |
-| TC Planes DH8D | 0.6.13 | UNS-1 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
+| TC Planes DH8D | 0.6.13 | UNS-1 5 in | DATA page 1, RSK 5 MAINT, then LSK 2 |
 
 Every aircraft starts with export on when nothing has been saved for that title. A saved off stays off.
 
@@ -74,7 +74,7 @@ Citation X, the 737, and the 747 use a short HTML override of the sim's CDU page
 
 The Praetor 600 loads `lim_e550_mkp.js` from `html_ui/Plugins/lim-e550-mkp.xml`, target `e550-charts`. Every Adaptive Flight Display runs that script. It reads the shared scratchpad bus and does not replace `MKP.html`. Export starts on at `127.0.0.1:8088`. The protocol is `wt737/E550_MKP`. WEBSOCKETS is added under MAINTENANCE. See `0 - DocsFolder/E550-1.1.2-MKP.md`.
 
-The TC Planes DH8D keeps its own WASM CDU. The browser face uses the UNS-1 5-inch layout. The aircraft bridge page reads `dh8d_cdu_state`, sends `wt737/dh8d` to the address on the FMS WEBSOCKETS page, and turns browser keys into the FMS key queue. That page is DATA page 1, RSK 5 MAINT, then RSK 1. Export starts on at `127.0.0.1:8088`. The installed aircraft must include that bridge change.
+The TC Planes DH8D keeps its own WASM CDU. The browser face uses the UNS-1 5-inch layout. The aircraft bridge page reads `dh8d_cdu_state`, sends `wt737/dh8d` to the address on the FMS WEBSOCKETS page, and turns browser keys into the FMS key queue. That page is DATA page 1, RSK 5 MAINT, then LSK 2 on S/W 3000. S/W 2000 uses MAINT RSK 1, which was blank. Export starts on at `127.0.0.1:8088`. The installed aircraft must include that bridge change.
 
 The UNS-1 is the exception that ships avionics code. `WTUns1.js` is a patched copy of the Working Title UNS-1 instrument, loaded by an HTML override, with `Uns1Plugin.xml` and `LimUns1Inject.js` beside it.
 

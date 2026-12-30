@@ -72,7 +72,7 @@ The page stores export, IP, and port for that aircraft title. Every aircraft sta
 | 707 | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Praetor 600 | MAINTENANCE, WEBSOCKETS. Export starts on at `127.0.0.1:8088` |
-| TC Planes DH8D | DATA page 1, RSK 5 MAINT, then RSK 1 |
+| TC Planes DH8D | DATA page 1, RSK 5 MAINT, then LSK 2 on S/W 3000. S/W 2000 uses MAINT RSK 1 |
 
 A WT21 title this package does not recognise still uses the CJ4 face. The plate reads "WT21 Default".
 
