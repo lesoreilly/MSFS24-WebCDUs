@@ -15,6 +15,8 @@
   const foUnit = captUnit.cloneNode(true);
   foUnit.id = 'unit-fo';
   foUnit.hidden = true;
+  const foSide = foUnit.querySelector('.uns-side');
+  if (foSide) foSide.remove();
   foUnit.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
   app.appendChild(foUnit);
 
