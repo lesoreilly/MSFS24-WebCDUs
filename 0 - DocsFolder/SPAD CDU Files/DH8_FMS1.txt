@@ -1,0 +1,1291 @@
+<DevicePage xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a359c3f3-ef90-431e-9abd-5af151cf869d" IsDefaultPage="false" Name="Custom Left" xmlns="http://www.fsgs.com/SPAD">
+  <Events>
+    <Event BoundTo="KEY_ALTN">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionCommand>
+              <Parameter Value="SPAD_neXt.SendCDUKey" />
+              <Parameter1 Value="KEY_ALTN" />
+            </EventActionCommand>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_VNAV">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_VNAV" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_vnav" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_VNAV" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_vnav" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_FMCCOMM">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionCommand>
+              <Parameter Value="SPAD_neXt.SendCDUKey" />
+              <Parameter1 Value="KEY_FMCCOMM" />
+            </EventActionCommand>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_NAV_RAD">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionCommand>
+              <Parameter Value="SPAD_neXt.SendCDUKey" />
+              <Parameter1 Value="KEY_NAV_RAD" />
+            </EventActionCommand>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="CDU_LED_CALL">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:CDU_0_LED_CALL" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="1" ConditionValueSource="LOCAL:CDU_0_LED_CALL" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED>
+              <Parameter Value="1" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="CDU_LED_MSG">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:CDU_0_LED_MSG" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="1" ConditionValueSource="LOCAL:CDU_0_LED_MSG" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED>
+              <Parameter Value="1" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="CDU_LED_FAIL">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:CDU_0_LED_FAIL" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="1" ConditionValueSource="LOCAL:CDU_0_LED_FAIL" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED>
+              <Parameter Value="1" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="CDU_LED_OFST">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:CDU_0_LED_OFST" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="1" ConditionValueSource="LOCAL:CDU_0_LED_OFST" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED>
+              <Parameter Value="1" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_BRT_MINUS">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESSLONG">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="DEVICE:CMCDU_KEY_BRIGHTNESS" Value="10" ValueOperation="Decrement">
+              <Options>
+                <Option Key="HASMINMAX" Value="True" />
+                <Option Key="VALUEMAX" Value="255" />
+              </Options>
+            </EventActionChangeValue>
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="PRESSSHORT">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="DEVICE:CMCDU_KEY_BRIGHTNESS" Value="5" ValueOperation="Decrement">
+              <Options>
+                <Option Key="HASMINMAX" Value="True" />
+                <Option Key="VALUEMAX" Value="255" />
+              </Options>
+            </EventActionChangeValue>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_2">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_2" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_2" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_2" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_2" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_3">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_3" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_3" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_3" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_3" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_4">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_4" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_4" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_4" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_4" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_5">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_5" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_5" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_5" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_5" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_6">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_6" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_6" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_6" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_6" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_7">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_7" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_7" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_7" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_7" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_8">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_8" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_8" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_8" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_8" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_9">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_9" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_9" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_9" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_9" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_0">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_0" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_0" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_0" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_0" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_B">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_B" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_B" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_B" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_B" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_C">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_C" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_C" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_C" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_C" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_D">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_D" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_D" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_D" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_D" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_E">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_E" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_E" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_E" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_E" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_F">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_F" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_F" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_F" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_F" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_G">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_G" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_G" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_G" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_G" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_H">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_H" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_H" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_H" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_H" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_I">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_I" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_I" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_I" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_I" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_J">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_J" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_J" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_J" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_J" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_K">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_K" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_K" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_K" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_K" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_L">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_L" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_L" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_L" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_L" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_M">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_M" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_M" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_M" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_M" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_N">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_N" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_N" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_N" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_N" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_O">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_O" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_O" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_O" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_O" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_P">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_P" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_P" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_P" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_P" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_Q">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_Q" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_Q" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_Q" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_Q" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_R">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_R" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_R" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_R" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_R" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_S">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_S" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_S" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_S" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_S" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_T">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_T" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_T" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_T" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_T" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_U">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_U" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_U" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_U" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_U" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_V">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_V" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_V" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_V" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_V" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_W">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_W" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_W" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_W" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_W" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_X">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_X" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_X" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_X" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_X" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_Y">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_Y" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_Y" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_Y" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_Y" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_Z">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_Z" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_Z" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_Z" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_Z" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="L_MCDU_FM1">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="0" ConditionValueSource="DEVICE:CMCDU_CDUINDEX" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED AutoOff="true">
+              <Parameter Value="1" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="L_MCDU_RDY">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="99" ConditionValueSource="DEVICE:CMCDU_CDUINDEX" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED AutoOff="true">
+              <Parameter Value="1" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="L_MCDU_FM2">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventConditions>
+            <EventCondition ConditionTargetValue="1" ConditionValueSource="DEVICE:CMCDU_CDUINDEX" />
+          </EventConditions>
+          <EventActions>
+            <EventActionLED AutoOff="true">
+              <Parameter Value="1" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_BRT_PLUS">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESSLONG">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="DEVICE:CMCDU_KEY_BRIGHTNESS" Value="10" ValueOperation="Increment">
+              <Options>
+                <Option Key="HASMINMAX" Value="True" />
+                <Option Key="VALUEMAX" Value="255" />
+              </Options>
+            </EventActionChangeValue>
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="PRESSSHORT">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="DEVICE:CMCDU_KEY_BRIGHTNESS" Value="5" ValueOperation="Increment">
+              <Options>
+                <Option Key="HASMINMAX" Value="True" />
+                <Option Key="VALUEMAX" Value="255" />
+              </Options>
+            </EventActionChangeValue>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="CDU_LED_EXEC">
+      <EventDefinitions>
+        <EventDefinition Trigger="BUTTONLIGHT">
+          <EventActions>
+            <EventActionLED>
+              <Parameter Type="Data" Value="LVAR:FMC_EXEC_ACTIVE" />
+            </EventActionLED>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_R2">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R2" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r2" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R2" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r2" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_L6">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESSLONG">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="DEVICE:CMCDU_CDUINDEX" Value="99" />
+            <EventActionCommand>
+              <Parameter Value="SPAD_neXt.Gauge_Switch" />
+              <Parameter1 Value="fb6e6bde-d834-43e5-b976-804a60d61f40" />
+            </EventActionCommand>
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="PROFILE_LOADED">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="DEVICE:CMCDU_CDUINDEX" Value="99" />
+            <EventActionCommand>
+              <Parameter Value="SPAD_neXt.Gauge_Switch" />
+              <Parameter1 Value="fb6e6bde-d834-43e5-b976-804a60d61f40" />
+            </EventActionCommand>
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_R3">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R3" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r3" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R3" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r3" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_R4">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R4" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r4" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R4" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r4" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_R5">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R5" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r5" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R5" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r5" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B10">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_ENTER" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_enter" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_ENTER" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_enter" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B0">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PERF" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_perf" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PERF" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_perf" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B6">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_DTO" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_dto" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_DTO" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_dto" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B5">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LIST" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_list" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LIST" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_list" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B13">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PREV" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_prev" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PREV" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_prev" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B14">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_NEXT" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_next" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_NEXT" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_next" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B11">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_MENU" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_menu" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_MENU" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_menu" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B4">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_VNAV" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_vnav" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_VNAV" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_vnav" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B8">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_TUNE" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_tune" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_TUNE" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_tune" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B9">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_FUEL" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_fuel" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_FUEL" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_fuel" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B3">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_MSG" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_msg" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_MSG" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_msg" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B15">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_BACK" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_back" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_BACK" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_back" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_CLR">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_BACK" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_back" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_BACK" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_back" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_PLUS_MINUS">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PLUS_MINUS" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_plus_minus" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PLUS_MINUS" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_plus_minus" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B2">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_DATA" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_data" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_DATA" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_data" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B12">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_NAV" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_nav" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_NAV" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_nav" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_R1">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R1" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r1" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_R1" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_r1" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_A">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_A" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_A" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_A" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_A" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B7">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PWR_DIM" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_pwr_dim" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_PWR_DIM" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_pwr_dim" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_1">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_1" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_1" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_KEY_1" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_key_1" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="BTN_B1">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_FPL" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_fpl" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_FPL" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_fpl" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_L1">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L1" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l1" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L1" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l1" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_L2">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L2" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l2" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L2" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l2" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_L3">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L3" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l3" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L3" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l3" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_L4">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L4" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l4" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L4" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l4" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+    <Event BoundTo="KEY_L5">
+      <EventDefinitions>
+        <EventDefinition Trigger="PRESS">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L5" Value="1" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l5" Value="1" />
+          </EventActions>
+        </EventDefinition>
+        <EventDefinition Trigger="RELEASE">
+          <EventActions>
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8D_P_FMS1_LSK_L5" Value="0" />
+            <EventActionChangeValue TargetDataDefinition="LVAR:DH8C_dh8_custom_fms_lsk_l5" Value="0" />
+          </EventActions>
+        </EventDefinition>
+      </EventDefinitions>
+    </Event>
+  </Events>
+</DevicePage>
