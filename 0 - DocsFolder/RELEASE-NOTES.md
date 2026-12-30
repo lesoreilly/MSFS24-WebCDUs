@@ -4,7 +4,7 @@ The Community package is `z-DementedMonkey-LiM-CDU-v2.0.10`.
 
 ## What is new in 2.0.10
 
-- TC Planes DH8D face and keys. The face uses the UNS-1 5-inch layout. The aircraft bridge sends the CDU screen as `wt737/dh8d`. The FMS WEBSOCKETS page is DATA page 1, RSK 5 MAINT, then RSK 1. Export starts on at `127.0.0.1:8088`. IP and port can point at another PC. CPT shows the screen as soon as the page connects. CPT, FO, and BOTH stay visible above the face.
+- TC Planes DH8D face and keys. The face uses the UNS-1 5-inch layout. The aircraft bridge sends the CDU screen as `wt737/dh8d`. The FMS WEBSOCKETS page is DATA page 1, RSK 5 MAINT, then RSK 1. Export starts on at `127.0.0.1:8088`. IP and port can point at another PC. CPT shows the screen as soon as the page connects. CPT, FO, and BOTH sit on the bezel, the same place as the UNS-1 face.
 
 # Release 2.0.9
 

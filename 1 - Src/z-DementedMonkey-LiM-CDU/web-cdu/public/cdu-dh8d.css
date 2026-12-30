@@ -6,29 +6,18 @@
   background: #000;
 }
 
-/* Pin CPT / FO / BOTH to the window so a wide 5-inch face cannot drag them off screen. */
 .unit[hidden] {
   display: none !important;
 }
 
-.app {
-  padding-top: 44px;
-}
-
-.uns-side {
-  position: fixed;
-  top: 8px;
-  left: 50%;
-  z-index: 6;
-  transform: translateX(-50%);
-}
-
+/* Same 5-inch shrink as the UNS BOTH face, and allow a single unit to fit too.
+   The CPT / FO / BOTH control stays on the UNS bezel from cdu-uns.css. */
 .unit[data-face="5in"] {
   --inch: max(
     48px,
     min(
       calc((100vw - 24px) / var(--bezel-w)),
-      calc((100dvh - 96px) / var(--bezel-h))
+      calc((100dvh - 60px) / var(--bezel-h))
     )
   );
   min-width: 0;
@@ -42,7 +31,7 @@
     48px,
     min(
       calc((100vw - 48px) / 2 / var(--bezel-w)),
-      calc((100dvh - 96px) / var(--bezel-h))
+      calc((100dvh - 80px) / var(--bezel-h))
     )
   );
 }
