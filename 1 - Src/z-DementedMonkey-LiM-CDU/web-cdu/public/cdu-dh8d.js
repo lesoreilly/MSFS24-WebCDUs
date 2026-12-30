@@ -12,15 +12,10 @@
   const captBtn = document.getElementById('side-capt');
   const foBtn = document.getElementById('side-fo');
   const bothBtn = document.getElementById('side-both');
-  const captPlate = captUnit.querySelector('.plate');
-
   const foUnit = captUnit.cloneNode(true);
   foUnit.id = 'unit-fo';
   foUnit.hidden = true;
   foUnit.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
-  const foSide = foUnit.querySelector('.side');
-  if (foSide) foSide.remove();
-  foUnit.querySelector('.plate').textContent = 'F/O';
   app.appendChild(foUnit);
 
   captUnit.setAttribute('data-panel', '1');
@@ -140,7 +135,6 @@
     bothBtn.classList.toggle('on', both);
     app.classList.toggle('both', both);
     foUnit.hidden = !both;
-    if (captPlate) captPlate.textContent = both ? 'CAPT' : 'DH8D CDU';
     try { localStorage.setItem('lim-dh8d-cdu-side', both ? 'both' : String(side)); } catch (_) { /* ignore */ }
     repaint();
   }
@@ -167,7 +161,8 @@
   function sendEvent(name, which) {
     const target = which || activeSide;
     if (!socket || socket.readyState !== WebSocket.OPEN || !name) return;
-    socket.send('event:' + protocol + ':' + target + ':' + name);
+    const mapped = name === 'PREVPAGE' ? 'PREV' : name === 'NEXTPAGE' ? 'NEXT' : name === 'PWR_DIM' ? 'PWR' : name;
+    socket.send('event:' + protocol + ':' + target + ':' + mapped);
   }
 
   function connect() {
@@ -248,8 +243,8 @@
   function keyName(ev) {
     if (ev.key === 'Enter') return 'ENTER';
     if (ev.key === 'Backspace') return 'BACK';
-    if (ev.key === 'PageUp') return 'PREV';
-    if (ev.key === 'PageDown') return 'NEXT';
+    if (ev.key === 'PageUp') return 'PREVPAGE';
+    if (ev.key === 'PageDown') return 'NEXTPAGE';
     if (ev.key.length === 1) {
       const ch = ev.key.toUpperCase();
       if (/^[A-Z0-9]$/.test(ch)) return ch;

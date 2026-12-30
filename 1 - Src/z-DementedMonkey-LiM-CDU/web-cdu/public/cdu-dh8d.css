@@ -1,24 +1,7 @@
-.screen {
-  display: flex;
-  flex-direction: column;
+.screen.off .fmc-letter {
+  visibility: hidden;
 }
 
-.screen .fmc-row {
-  flex: 1 1 0;
-}
-
-.dh8d-fn {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--gap);
-}
-
-.dh8d-keys {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: var(--gap);
-}
-
-.fmc-letter.s-text {
-  font-size: 0.72em;
+.screen.off {
+  background: #000;
 }
