@@ -5,6 +5,7 @@ The Community package is `z-DementedMonkey-LiM-CDU-v2.0.10`.
 ## What is new in 2.0.10
 
 - TC Planes DH8D face and keys. The face uses the UNS-1 5-inch layout. The aircraft bridge sends the CDU screen as `wt737/dh8d`. The FMS WEBSOCKETS page is DATA page 1, RSK 5 MAINT, then LSK 2 on S/W 3000. S/W 2000 uses MAINT RSK 1, which was blank. Export starts on at `127.0.0.1:8088`. IP and port can point at another PC. CPT shows the screen as soon as the page connects. CPT, FO, and BOTH sit on the captain bezel.
+- The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed to `tcplanes/DH8D-fs`.
 
 # Release 2.0.9
 
@@ -148,6 +149,9 @@ Leave the flight and start it again after you install, so the sim loads the new 
 | 707-320C | 1.0.0 | 5 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Saab 340 | 1.1.3 | 4 in | DATA page 1, RSK 5 MAINT, then RSK 1 |
 | Praetor 600 | 1.1.2 | E550 MKP | MAINTENANCE, WEBSOCKETS |
+| TC Planes DH8D | 0.6.13 | UNS-1 5 in | DATA page 1, RSK 5 MAINT, then LSK 2 |
+
+The browser CDU needs the aircraft-side change first. The stock TC Planes Q400 / DH8D does not yet include the CommBus export or the FMS WEBSOCKETS page. That change has to be integrated into the TC Planes DH8D project before the Web CDU can talk to the plane. The aircraft change is proposed to `tcplanes/DH8D-fs`.
 
 Export starts on for every aircraft. A saved off stays off. That choice is stored per aircraft title.
 
