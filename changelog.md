@@ -4,6 +4,8 @@
 
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.10`.
 
+- TC Planes DH8D browser face. The aircraft bridge sends `wt737/dh8d`. Export starts on at `127.0.0.1:8088`. The FMS has no WEBSOCKETS page.
+
 ## 2.0.9 — 2026-12-18
 
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.9`.

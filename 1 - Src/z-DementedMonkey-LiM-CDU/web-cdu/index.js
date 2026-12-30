@@ -379,7 +379,7 @@ function aircraftIdent(title, livery) {
   const paint = String(livery || '').replace(/\s+/g, ' ').trim();
   let base = '';
   if (text) {
-    const type = text.match(/\b(737-(?:600|700|800|900)(?:ER)?|777-(?:200(?:ER|LR)?|300ER)|777-?F|CRJ-?(?:550|700|900|1000)|A300(?:-600)?|ATR[\s-]?(?:42|72))\b/i);
+    const type = text.match(/\b(737-(?:600|700|800|900)(?:ER)?|777-(?:200(?:ER|LR)?|300ER)|777-?F|CRJ-?(?:550|700|900|1000)|A300(?:-600)?|ATR[\s-]?(?:42|72)|DH8D(?:-fs)?)\b/i);
     const variation = text.match(/\b(BBJ?\d+|BCF|BDSF)\b/i);
     if (!type) base = text;
     else {

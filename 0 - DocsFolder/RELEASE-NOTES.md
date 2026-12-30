@@ -2,6 +2,10 @@
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.10`.
 
+## What is new in 2.0.10
+
+- TC Planes DH8D face and keys. The aircraft bridge sends the CDU screen as `wt737/dh8d`. Export starts on at `127.0.0.1:8088`. The FMS has no WEBSOCKETS page.
+
 # Release 2.0.9
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.9`.

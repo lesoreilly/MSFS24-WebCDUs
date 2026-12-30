@@ -24,6 +24,8 @@ Praetor 600: `html_ui/Plugins/lim-e550-mkp.xml` targets `e550-charts` and loads 
 
 747-8, 747-400 GST, and 747-400 LCF: the same pattern, importing the sim's CDU script and `lim747_cdu.js`.
 
+DH8D: the aircraft package owns the export. Its bridge page sends `wt737/dh8d`. This package only adds the browser face. Export starts on. That FMS has no WEBSOCKETS page.
+
 UNS-1: `WTUns1.js` in this package is a patched Working Title UNS-1 instrument. The HTML overrides import that file and `LimUns1Inject.js`. `Uns1Plugin.xml` loads `Uns1CduPlugins.js`. The 707 and Saab 340 panel files point those cockpits at the LiM UNS page.
 
 In-sim script changes need a full sim exit before they load. HTML and CSS in `web-cdu/public` load on a browser refresh. `index.js` and `cdu-server.cfg` load when the hub process starts again.
