@@ -127,7 +127,7 @@ The LiM Charts plugin stays. It installs beside this package and the two run tog
 
 ## Install
 
-Download the MSFS 2024 zip or the MSFS 2020 zip from this release. Use the MSFS 2024 zip in the MSFS 2024 Community folder. Use the MSFS 2020 zip in the MSFS 2020 Community folder. The folder inside either zip is `z-DementedMonkey-LiM-CDU-v2.0.9`.
+Download the MSFS 2024 zip or the MSFS 2020 zip from this release. Use the MSFS 2024 zip in the MSFS 2024 Community folder. Use the MSFS 2020 zip in the MSFS 2020 Community folder. The folder inside either zip is `z-DementedMonkey-LiM-CDU-v2.0.10`.
 
 Double-click `web-cdu/start-web-cdu.cmd` and leave that window open. Open the URL it prints. Press Ctrl+C in that window to stop the hub. The CDU screen stays dark until the unit in the aircraft has power. If Node.js is not already on the PC, that script downloads a portable copy into `web-cdu/runtime/` the first time and then starts the hub.
 
@@ -166,6 +166,7 @@ Dual CDUs have CPT, FO, and BOTH. The King Air C90 and the FlightFX Piaggio P180
 | Citation CJ4 with Working Title WT21 | 2.0.4 | The plugin attaches. WEBSOCKETS is on IDX, page 2, RSK 5. |
 | FlightFX Piaggio P180 | 2.0.6 | That FMC has no plugin. Export stays on. |
 | FlightFX Citation X | 1.3.8 | That FMC has no SETTINGS page. Export stays on. |
+| TC Planes DH8D | TBD | The MSFS 2020 zip includes the DH8D browser face. The aircraft bridge is not in the stock Q400 yet. |
 
 ## Server
 
