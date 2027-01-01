@@ -2,6 +2,10 @@
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.11`.
 
+## What is new in 2.0.11
+
+- The DH8D browser face paints FMS arrows. `{` and `}` stay left and right. `^` and `_` become up and down. Arrow characters already sent by the aircraft bridge stay arrows.
+
 # Release 2.0.10
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.10`.

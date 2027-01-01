@@ -87,7 +87,13 @@
     const raw = col && col.content != null ? col.content : ' ';
     const text = Array.isArray(raw) ? String(raw[0] == null ? ' ' : raw[0]) : String(raw);
     const chars = Array.from(text);
-    return chars.length ? chars[0] : ' ';
+    const ch = chars.length ? chars[0] : ' ';
+    // The aircraft packs arrows as { } ^ _. The bridge already maps { and }.
+    if (ch === '{' || ch === '\u2190') return '\u2190';
+    if (ch === '}' || ch === '\u2192') return '\u2192';
+    if (ch === '^') return '\u2191';
+    if (ch === '_') return '\u2193';
+    return ch;
   }
 
   function paintScreen(unit, ctx, screen) {
