@@ -2,6 +2,11 @@
   visibility: hidden;
 }
 
+/* The aircraft bridge sends warm cells as yellow. UNS CSS styles amber only. */
+.fmc-letter.yellow {
+  color: var(--uns-colors-amber);
+}
+
 .screen.off {
   background: #000;
 }
