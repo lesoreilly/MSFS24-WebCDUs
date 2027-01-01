@@ -4,6 +4,8 @@
 
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.12`.
 
+- The DH8D browser face paints warm cells amber. The aircraft bridge sends those cells as `yellow`. The face uses the UNS amber color. Green cells stay green. White cells stay white.
+
 ## 2.0.11 — 2026-12-30
 
 The package folder is `z-DementedMonkey-LiM-CDU-v2.0.11`.
