@@ -2,6 +2,10 @@
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.11`.
 
+## What is new in 2.0.11
+
+- DH8D browser face draws FMS up and down arrows. `dh8d_cdu_state` sends those arrows as `^` and `_`. Left and right arrows still arrive as `{` and `}` on older builds.
+
 # Release 2.0.10
 
 The Community package is `z-DementedMonkey-LiM-CDU-v2.0.10`.

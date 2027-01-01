@@ -87,7 +87,14 @@
     const raw = col && col.content != null ? col.content : ' ';
     const text = Array.isArray(raw) ? String(raw[0] == null ? ' ' : raw[0]) : String(raw);
     const chars = Array.from(text);
-    return chars.length ? chars[0] : ' ';
+    const ch = chars.length ? chars[0] : ' ';
+    // dh8d_cdu_state writes FMS arrows as { } ^ _. Older bridges already
+    // turn { and } into left and right arrows before the hub sees them.
+    if (ch === '{') return '\u2190';
+    if (ch === '}') return '\u2192';
+    if (ch === '^') return '\u2191';
+    if (ch === '_') return '\u2193';
+    return ch;
   }
 
   function paintScreen(unit, ctx, screen) {
